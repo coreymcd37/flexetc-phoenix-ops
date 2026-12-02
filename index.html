@@ -141,6 +141,19 @@ html.glass .gt i{background:#1f5fa8}html.glass .gt i::before{transform:translate
 .gt:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.res a,.pn a,.back,.gt i,.gt i::before{transition:none}}
 @media print{.gt{display:none!important}html.glass .card,html.glass .pn a{backdrop-filter:none}}
+.cki{padding:0!important}
+.ck{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+.ck .cb{position:absolute;opacity:0;width:1px;height:1px}
+.ck .bx{flex:none;margin:2px 0 0;display:inline-grid;place-items:center;width:22px;height:22px;transition:background .15s}
+.ck .bx::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.ck .cb:checked+.bx{background:var(--c);border-color:var(--c)}
+.ck .cb:checked+.bx::after{opacity:1}
+.ck .cb:checked~.ct{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--c) 60%,transparent);color:var(--mute)}
+.ck .cb:focus-visible+.bx{outline:3px solid var(--sun);outline-offset:2px}
+.ck:hover .bx{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.ckbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--mute)}
+.ckbar button{font:700 14px Archivo,system-ui,sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid light-dark(rgba(19,40,61,.15),rgba(255,255,255,.2));background:var(--paper);color:var(--c);cursor:pointer;box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.08)),0 2px 0 light-dark(#d9e1ec,#0a141e)}
+@media print{.ckbar{display:none}.ck .cb:checked~.ct{text-decoration:none;color:inherit}}
 </style></head><body><button id="tt" class="tt" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="tti" d=""/></svg><span id="ttl">Dark mode</span></button>
 <button id="gt" class="gt" type="button" aria-pressed="true" aria-label="Turn the liquid glass look on or off"><i></i><span id="gtl">Glass look: on</span></button>
 <main>
@@ -419,15 +432,15 @@ html.glass .gt i{background:#1f5fa8}html.glass .gt i::before{transform:translate
 </tbody>
 </table>
 <ul>
-<li><span class="bx"></span>Phone number: the location page lists 928-220-3442, a northern Arizona area code. Confirm it is the Phoenix line.</li>
-<li><span class="bx"></span>Labs pricing: the location page says from $750/mo; earlier press said $1,000/mo and the hub page does not list Labs for Phoenix. Confirm what is sold.</li>
-<li><span class="bx"></span>Warehouse suite range: one page says 300–2,200+ sq ft, another 300–3,000 sq ft.</li>
-<li><span class="bx"></span>Current promo: hub page offers two months free on a 12-month term. Confirm before quoting.</li>
-<li><span class="bx"></span>Whether FlexEtc employs staff directly in Arizona (drives which labor posters you must hang) or uses a staffing or management company.</li>
-<li><span class="bx"></span>Whether any member or FlexEtc uses forklifts or stores goods above 12 ft (triggers training and fire permits, see Safety SOPs).</li>
-<li><span class="bx"></span>Access control system, camera system, member portal and booking tool names, and who administers them.</li>
-<li><span class="bx"></span>Janitorial, pest, fire alarm, sprinkler, extinguisher, HVAC, dock door and EV charger vendors on contract.</li>
-<li><span class="bx"></span>Company handbook, member agreement and house rules from FlexEtc HQ, so these SOPs do not conflict with them.</li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Phone number: the location page lists 928-220-3442, a northern Arizona area code. Confirm it is the Phoenix line.</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Labs pricing: the location page says from $750/mo; earlier press said $1,000/mo and the hub page does not list Labs for Phoenix. Confirm what is sold.</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Warehouse suite range: one page says 300–2,200+ sq ft, another 300–3,000 sq ft.</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Current promo: hub page offers two months free on a 12-month term. Confirm before quoting.</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Whether FlexEtc employs staff directly in Arizona (drives which labor posters you must hang) or uses a staffing or management company.</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Whether any member or FlexEtc uses forklifts or stores goods above 12 ft (triggers training and fire permits, see Safety SOPs).</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Access control system, camera system, member portal and booking tool names, and who administers them.</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Janitorial, pest, fire alarm, sprinkler, extinguisher, HVAC, dock door and EV charger vendors on contract.</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Company handbook, member agreement and house rules from FlexEtc HQ, so these SOPs do not conflict with them.</span></label></li>
 </ul></div>
 <nav class="pn"><span></span><a class="r" href="#sig-01">SIG-01 Signage and required postings &rarr;</a></nav></section>
 <section class="doc c-start" id="v-sig-01" data-view="sig-01" hidden>
@@ -1287,33 +1300,33 @@ html.glass .gt i{background:#1f5fa8}html.glass .gt i::before{transform:translate
 <header class="dh"><div class="tag"><b>PLN-01</b><span>Plan</span></div><h1>First 30 / 60 / 90 day plan</h1><p class="site">FlexEtc Phoenix &middot; 4114 E. Wood St., Phoenix, AZ 85040</p></header>
 <dl class="meta"><div><dt>Owner</dt><dd>Ops manager</dd></div><div><dt>Version</dt><dd>First draft, Dec 1, 2026</dd></div><div><dt>Next review</dt><dd>Dec 2027 or after any incident</dd></div></dl><div class="body"><p><strong>Days 1–30: compliant and running</strong></p>
 <ul>
-<li><span class="bx"></span>Meet HQ and get the member agreement, house rules, handbook, brand standards, system logins</li>
-<li><span class="bx"></span>Close every item in Assumptions to confirm</li>
-<li><span class="bx"></span>Hang the employment poster set and Smoke-Free Arizona signs at every entrance</li>
-<li><span class="bx"></span>Walk the building with the signage list; order missing signs and floor tape</li>
-<li><span class="bx"></span>Finalize SAF-01 Emergency Action Plan, choose the assembly point, post evacuation maps</li>
-<li><span class="bx"></span>Confirm fire alarm, sprinkler, extinguisher and backflow service dates; book any overdue inspections</li>
-<li><span class="bx"></span>Build the vendor register with COIs and contracts</li>
-<li><span class="bx"></span>Set up the Daily Log, package log, work order system and key log</li>
-<li><span class="bx"></span>Train community staff on OPS-01 to OPS-07 and SAF-01, SAF-03</li>
-<li><span class="bx"></span>Audit keycards against active members</li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Meet HQ and get the member agreement, house rules, handbook, brand standards, system logins</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Close every item in Assumptions to confirm</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Hang the employment poster set and Smoke-Free Arizona signs at every entrance</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Walk the building with the signage list; order missing signs and floor tape</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Finalize SAF-01 Emergency Action Plan, choose the assembly point, post evacuation maps</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Confirm fire alarm, sprinkler, extinguisher and backflow service dates; book any overdue inspections</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Build the vendor register with COIs and contracts</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Set up the Daily Log, package log, work order system and key log</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Train community staff on OPS-01 to OPS-07 and SAF-01, SAF-03</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Audit keycards against active members</span></label></li>
 </ul>
 <p><strong>Days 31–60: tighten operations</strong></p>
 <ul>
-<li><span class="bx"></span>Run the first evacuation drill with members</li>
-<li><span class="bx"></span>Pallet jack and dock training for staff and Labs members; collect training records</li>
-<li><span class="bx"></span>Label every Labs pallet position and rack bay; mark aisles</li>
-<li><span class="bx"></span>Launch the preventive maintenance calendar</li>
-<li><span class="bx"></span>Write the SAF-02 heat plan and order water stations and fans before spring</li>
-<li><span class="bx"></span>Start weekly KPI report to HQ</li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Run the first evacuation drill with members</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Pallet jack and dock training for staff and Labs members; collect training records</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Label every Labs pallet position and rack bay; mark aisles</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Launch the preventive maintenance calendar</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Write the SAF-02 heat plan and order water stations and fans before spring</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Start weekly KPI report to HQ</span></label></li>
 </ul>
 <p><strong>Days 61–90: grow and improve</strong></p>
 <ul>
-<li><span class="bx"></span>Member satisfaction survey; act on top three issues</li>
-<li><span class="bx"></span>Review all SOPs with the team and update this manual</li>
-<li><span class="bx"></span>Tour and sales process with conversion tracking</li>
-<li><span class="bx"></span>Member events calendar (monthly mixer, workshop)</li>
-<li><span class="bx"></span>Budget review: utilities, vendors, supplies against plan</li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Member satisfaction survey; act on top three issues</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Review all SOPs with the team and update this manual</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Tour and sales process with conversion tracking</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Member events calendar (monthly mixer, workshop)</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Budget review: utilities, vendors, supplies against plan</span></label></li>
 </ul></div>
 <nav class="pn"><a href="#saf-05">&larr; SAF-05 Hazard communication and prohibited materials</a><a class="r" href="#rpt-01">RPT-01 Weekly KPI report &rarr;</a></nav></section>
 <section class="doc c-form" id="v-rpt-01" data-view="rpt-01" hidden>
@@ -1790,35 +1803,35 @@ html.glass .gt i{background:#1f5fa8}html.glass .gt i::before{transform:translate
 <a class="back" href="#library">&larr; All documents</a>
 <header class="dh"><div class="tag"><b>FRM-05</b><span>Checklist</span></div><h1>Monthly safety walk checklist</h1><p class="site">FlexEtc Phoenix &middot; 4114 E. Wood St., Phoenix, AZ 85040</p></header>
 <dl class="meta"><div><dt>Owner</dt><dd>Ops manager</dd></div><div><dt>Version</dt><dd>First draft, Dec 1, 2026</dd></div><div><dt>Next review</dt><dd>Dec 2027 or after any incident</dd></div></dl><div class="body"><ul>
-<li><span class="bx"></span>Exits clear, doors open from inside, EXIT signs lit</li>
-<li><span class="bx"></span>Extinguishers present, charged, tagged, unobstructed</li>
-<li><span class="bx"></span>18 in sprinkler clearance and 36 in electrical clearance kept</li>
-<li><span class="bx"></span>Aisles and walkways marked and clear</li>
-<li><span class="bx"></span>Dock edges, levelers, chocks and restraints working</li>
-<li><span class="bx"></span>Pallet jacks inspected; damaged units tagged out</li>
-<li><span class="bx"></span>Racks: no damage, loads within plaque rating</li>
-<li><span class="bx"></span>No prohibited materials in Labs or common areas</li>
-<li><span class="bx"></span>First aid kits and eyewash stocked and dated</li>
-<li><span class="bx"></span>Required posters current, Smoke-Free signs at every entrance</li>
-<li><span class="bx"></span>Lot lighting, fire lane and EV stalls clear</li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Exits clear, doors open from inside, EXIT signs lit</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Extinguishers present, charged, tagged, unobstructed</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">18 in sprinkler clearance and 36 in electrical clearance kept</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Aisles and walkways marked and clear</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Dock edges, levelers, chocks and restraints working</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Pallet jacks inspected; damaged units tagged out</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Racks: no damage, loads within plaque rating</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">No prohibited materials in Labs or common areas</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">First aid kits and eyewash stocked and dated</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Required posters current, Smoke-Free signs at every entrance</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Lot lighting, fire lane and EV stalls clear</span></label></li>
 </ul></div><div class="sign"><div class="lines"><span>Completed by</span><span>Date</span><span>Reviewed by (ops manager)</span><span>Date</span></div></div>
 <nav class="pn"><a href="#frm-04">&larr; FRM-04 Vendor register</a><a class="r" href="#frm-06">FRM-06 Launch readiness checklist (before we get too full) &rarr;</a></nav></section>
 <section class="doc c-form" id="v-frm-06" data-view="frm-06" hidden>
 <a class="back" href="#library">&larr; All documents</a>
 <header class="dh"><div class="tag"><b>FRM-06</b><span>Checklist</span></div><h1>Launch readiness checklist (before we get too full)</h1><p class="site">FlexEtc Phoenix &middot; 4114 E. Wood St., Phoenix, AZ 85040</p></header>
 <dl class="meta"><div><dt>Owner</dt><dd>Ops manager</dd></div><div><dt>Version</dt><dd>First draft, Dec 1, 2026</dd></div><div><dt>Next review</dt><dd>Dec 2027 or after any incident</dd></div></dl><div class="body"><ul>
-<li><span class="bx"></span>Certificate of occupancy and any Phoenix Fire Prevention inspection passed; operational permits posted</li>
-<li><span class="bx"></span>Fire alarm monitored and tested; sprinkler, extinguisher and emergency light inspections current and tagged</li>
-<li><span class="bx"></span>Employment posters, Smoke-Free Arizona signs, exit and evacuation signs, ADA and parking signs installed</li>
-<li><span class="bx"></span>Keycard system live with access groups set; cameras recording and footage retention set to 30+ days</li>
-<li><span class="bx"></span>Suites numbered and signed to match the floor plan and member agreements</li>
-<li><span class="bx"></span>Dock doors, levelers, chocks and pallet jacks inspected; aisles and Labs positions marked</li>
-<li><span class="bx"></span>Wi-Fi, printer, booking tool, package system, member portal and work order tool tested end to end</li>
-<li><span class="bx"></span>Kitchen stocked; restrooms stocked; janitorial and pest contracts started</li>
-<li><span class="bx"></span>Water stations, first aid kits, AED (if used) and spill kit in place</li>
-<li><span class="bx"></span>Vendor register complete with COIs; after-hours on-call phone set up</li>
-<li><span class="bx"></span>Staff trained and signed off on the SOPs (training matrix below)</li>
-<li><span class="bx"></span>Emergency Action Plan posted and handed to members at orientation</li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Certificate of occupancy and any Phoenix Fire Prevention inspection passed; operational permits posted</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Fire alarm monitored and tested; sprinkler, extinguisher and emergency light inspections current and tagged</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Employment posters, Smoke-Free Arizona signs, exit and evacuation signs, ADA and parking signs installed</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Keycard system live with access groups set; cameras recording and footage retention set to 30+ days</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Suites numbered and signed to match the floor plan and member agreements</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Dock doors, levelers, chocks and pallet jacks inspected; aisles and Labs positions marked</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Wi-Fi, printer, booking tool, package system, member portal and work order tool tested end to end</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Kitchen stocked; restrooms stocked; janitorial and pest contracts started</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Water stations, first aid kits, AED (if used) and spill kit in place</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Vendor register complete with COIs; after-hours on-call phone set up</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Staff trained and signed off on the SOPs (training matrix below)</span></label></li>
+<li class="cki"><label class="ck"><input type="checkbox" class="cb"><span class="bx" aria-hidden="true"></span><span class="ct">Emergency Action Plan posted and handed to members at orientation</span></label></li>
 </ul>
 <p>Example -</p></div><div class="sign"><div class="lines"><span>Completed by</span><span>Date</span><span>Reviewed by (ops manager)</span><span>Date</span></div></div>
 <nav class="pn"><a href="#frm-05">&larr; FRM-05 Monthly safety walk checklist</a><a class="r" href="#ref-02">REF-02 Staff roles and training matrix &rarr;</a></nav></section>
@@ -1978,6 +1991,12 @@ html.glass .gt i{background:#1f5fa8}html.glass .gt i::before{transform:translate
 <nav class="pn"><a href="#hnd-01">&larr; HND-01 Member house rules</a></nav></section>
 </main>
 <script>{
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+for(const sec of document.querySelectorAll('section.doc')){const boxes=[...sec.querySelectorAll('.body .cb')];if(!boxes.length)continue;const key='fx-ck-'+sec.dataset.view;let saved=[];try{saved=JSON.parse(store.get(key)||'[]')}catch(e){}
+ boxes.forEach((b,i)=>{if(saved[i])b.checked=true});
+ const bar=document.createElement('div');bar.className='ckbar';const cnt=document.createElement('span');const clr=document.createElement('button');clr.type='button';clr.textContent='Clear all checks';bar.append(cnt,clr);sec.querySelector('.body').append(bar);
+ const upd=()=>{const n=boxes.filter(b=>b.checked).length;cnt.textContent=n+' of '+boxes.length+' checked';store.set(key,n?JSON.stringify(boxes.map(b=>b.checked?1:0)):null)};
+ for(const b of boxes)b.addEventListener('change',upd);clr.addEventListener('click',()=>{for(const b of boxes)b.checked=false;upd()});upd()}
 const root=document.documentElement,tb=document.getElementById('tt'),tl=document.getElementById('ttl'),ti=document.getElementById('tti');
 const SUN='M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10z',MOON='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z';
 const cur=()=>root.dataset.mode||((root.dataset.theme==='dark'||root.dataset.theme==='light')?root.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
@@ -1986,7 +2005,7 @@ root.dataset.mode='light';
 paint();
 new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme']});
 tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.dataset.mode=n;paint()});
-const gb=document.getElementById('gt'),gl=document.getElementById('gtl');gb.addEventListener('click',()=>{const on=root.classList.toggle('glass');gl.textContent='Glass look: '+(on?'on':'off');gb.setAttribute('aria-pressed',String(on))});
+const gb=document.getElementById('gt'),gl=document.getElementById('gtl');gl.textContent='Glass look: '+(root.classList.contains('glass')?'on':'off');gb.setAttribute('aria-pressed',String(root.classList.contains('glass')));gb.addEventListener('click',()=>{const on=root.classList.toggle('glass');gl.textContent='Glass look: '+(on?'on':'off');gb.setAttribute('aria-pressed',String(on))});
 const views=[...document.querySelectorAll('[data-view]')];
 const show=()=>{const h=(location.hash||'').slice(1)||'library';let hit=views.find(v=>v.dataset.view===h)||views[0];for(const v of views)v.hidden=v!==hit;document.title=hit.dataset.view==='library'?'First Draft Operations Manual':(hit.querySelector('.tag b').textContent+' '+hit.querySelector('h1').textContent);window.scrollTo(0,0)};
 addEventListener('hashchange',show);show();
