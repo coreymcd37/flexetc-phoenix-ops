@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlexEtc Phoenix Operations Hub</title>
+<style>
+/* VOICE: calm, exact operations manual for a working warehouse; owner-ready.
+   IDEA: the binder on the community desk: tabbed cards, procedures folded until needed.
+   PICTURE: the 4114 E Wood St building elevation with its dock doors, drawn inline.
+   COLOUR and TYPE: slate blue lead, muted teal support, warm sand ground, amber accent (matches the Operations Library); system sans, offline.
+   LAYOUT: sticky header with theme toggle top right; one column of cards with 24px gaps; details closed by default. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e7,#0e1a26);--paper:light-dark(#fffdf9,#14222f);--ink:light-dark(#14212e,#eef2f6);--mute:light-dark(#566271,#a9b6c3);
+--line:light-dark(#e2dccf,#25384b);--soft:light-dark(#efe8da,#192b3c);--slate:light-dark(#2f4f6f,#8fb3d6);--slate-bg:light-dark(#e6edf5,#18304a);
+--teal:light-dark(#0e7479,#5cc3c7);--teal-bg:light-dark(#e2f1f1,#123437);--amber:light-dark(#b9500f,#f5a35c);--amber-bg:light-dark(#fff1e3,#3a2618);
+--red:light-dark(#a3261c,#ff8a80);--red-bg:light-dark(#fbe9e7,#3b1a18);--shadow:0 1px 2px rgba(20,33,46,.06),0 6px 20px rgba(20,33,46,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.m-light,html.m-light body{color-scheme:light!important}html.m-dark,html.m-dark body{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--slate)}
+h1,h2,h3,h4{line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.01em}
+h2{font-size:clamp(23px,3.4vw,30px)}
+h3{font-size:20px}
+h4{font-size:17px;margin:18px 0 6px}
+p{margin:8px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px;max-width:1080px;margin:0 auto;padding:8px 16px}
+.brand{font-weight:800;font-size:17px;line-height:1.2;margin-right:auto}
+.brand small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px/1.2 inherit;cursor:pointer;box-shadow:var(--shadow);transition:background .2s,border-color .2s,transform .1s}
+.btn:hover{border-color:var(--slate)}.btn:active{transform:translateY(1px)}
+.btn:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn.pri{background:var(--slate);color:var(--paper);border-color:var(--slate)}
+.btn svg{width:20px;height:20px;flex:none}
+#theme{padding:8px 12px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 4px}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+nav.toc a{flex:none;font-size:15px;font-weight:600;text-decoration:none;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+main{display:grid;gap:24px;padding:24px 0 48px}
+section.card,.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:clamp(18px,3.4vw,32px)}
+.sec-h{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.sec-h .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--slate-bg);color:var(--slate)}
+.sec-h .ico svg{width:24px;height:24px}
+.lede{color:var(--mute);margin:4px 0 0}
+.grid{display:grid;gap:24px}
+@media(min-width:760px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hero{display:grid;gap:24px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.hero svg{width:100%;height:auto;display:block}
+.mission{font-size:19px;border-left:4px solid var(--teal);padding:4px 0 4px 14px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--soft);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:clamp(26px,4vw,34px);line-height:1.1;color:var(--slate)}
+.stat span{font-size:14px;color:var(--mute)}
+ul.ic{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
+ul.ic li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+ul.ic li>svg{width:22px;height:22px;margin-top:3px;color:var(--teal)}
+ul.ic li.w>svg{color:var(--amber)}ul.ic li.x>svg{color:var(--red)}
+ol.steps{margin:8px 0;padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+ol.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--slate-bg);color:var(--slate);font-weight:700;font-size:15px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:12px 0;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:15px}
+.meta b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:12px 0;overflow:hidden}
+details>summary{list-style:none;cursor:pointer;min-height:52px;padding:12px 52px 12px 16px;font-weight:700;position:relative;display:flex;align-items:center;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--slate);border-bottom:2.5px solid var(--slate);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+details>summary svg{width:22px;height:22px;flex:none;color:var(--slate)}
+details .in{padding:4px 18px 18px;animation:op .28s ease}
+@keyframes op{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+details.why{border-color:color-mix(in srgb,var(--teal) 40%,var(--line));background:var(--teal-bg)}
+details.why>summary svg{color:var(--teal)}
+details.comp{border-color:color-mix(in srgb,var(--amber) 40%,var(--line));background:var(--amber-bg)}
+details.comp>summary svg{color:var(--amber)}
+details.sop{box-shadow:var(--shadow)}
+details.sop>summary{font-size:19px;padding-top:16px;padding-bottom:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--slate-bg);color:var(--slate);white-space:nowrap}
+.v{display:inline;font-weight:700;font-size:.88em;color:var(--red);background:var(--red-bg);padding:1px 6px;border-radius:6px;white-space:normal}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.chk{display:grid;gap:10px;margin:8px 0}
+.chk label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--soft);cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--teal)}
+.chk small{display:block;color:var(--mute);font-size:14px}
+.chk label:has(input:checked){opacity:.7}.chk label:has(input:checked) .t{text-decoration:line-through}
+.prog{height:12px;background:var(--soft);border-radius:999px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.handout{border:2px dashed var(--line);border-radius:12px;padding:18px}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:18px}
+.sig div{border-bottom:1.5px solid var(--mute);padding-top:28px;font-size:14px;color:var(--mute)}
+pre{background:var(--soft);border-radius:12px;padding:16px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.note{font-size:15px;color:var(--mute)}
+footer{color:var(--mute);font-size:15px;padding:8px 0 40px}
+@media(max-width:600px){body{font-size:17px}.brand small{display:none}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;font-size:13px;color:var(--mute)}.stack td:empty{display:none}#xall span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header.top,.tools,nav.toc,.btn{display:none!important}details{border:0}details>summary::after{display:none}body{background:#fff;color:#000}.card{box-shadow:none}}
+
+/* 3D depth for cards, tables and boxes */
+:root{--hi:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08));--lo:light-dark(rgba(20,33,46,.10),rgba(0,0,0,.45));
+--d3:0 1px 0 var(--hi) inset,0 -2px 0 var(--lo) inset,0 2px 3px rgba(20,33,46,.08),0 10px 24px -6px rgba(20,33,46,.18),0 22px 44px -18px rgba(20,33,46,.22)}
+body{background:radial-gradient(900px 500px at 8% -5%,light-dark(#ffd9b3,#1d3a55) 0,transparent 60%),radial-gradient(800px 520px at 100% 30%,light-dark(#cfe6ea,#11393c) 0,transparent 60%),radial-gradient(700px 500px at 20% 100%,light-dark(#dbe5f1,#1a2d45) 0,transparent 60%),var(--bg);background-attachment:fixed}
+section.card,.card{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 100%,#fff 0%),color-mix(in srgb,var(--paper) 94%,var(--slate) 6%));box-shadow:var(--d3);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.stat,.meta,.chk label,pre{background:linear-gradient(180deg,color-mix(in srgb,var(--soft) 70%,#fff 30%),var(--soft));box-shadow:0 1px 0 var(--hi) inset,0 -1px 0 var(--lo) inset,0 2px 4px rgba(20,33,46,.08),0 6px 14px -6px rgba(20,33,46,.16)}
+:root.m-dark .stat,:root.m-dark .meta,:root.m-dark .chk label,:root.m-dark pre{background:linear-gradient(180deg,#1e3247,#172a3b)}
+table{border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:var(--d3);border:1px solid var(--line)}
+th{background:linear-gradient(180deg,var(--slate-bg),color-mix(in srgb,var(--slate-bg) 80%,var(--slate) 20%));color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--slate) 30%,var(--line))}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 45%,transparent)}
+tbody tr:last-child td{border-bottom:0}
+details{box-shadow:0 1px 0 var(--hi) inset,0 3px 6px rgba(20,33,46,.08),0 10px 22px -10px rgba(20,33,46,.2)}
+.sec-h .ico{box-shadow:0 1px 0 var(--hi) inset,0 -2px 0 var(--lo) inset,0 4px 10px -2px rgba(20,33,46,.2)}
+/* Liquid glass clickables (on by default; html.noglass turns it off) */
+html:not(.noglass) .btn,html:not(.noglass) nav.toc a,html:not(.noglass) details>summary,html:not(.noglass) .chk label{
+ background:linear-gradient(160deg,light-dark(rgba(255,255,255,.72),rgba(255,255,255,.14)) 0%,light-dark(rgba(255,255,255,.28),rgba(255,255,255,.04)) 55%,light-dark(rgba(255,255,255,.5),rgba(255,255,255,.09)) 100%);
+ -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+ border:1px solid light-dark(rgba(255,255,255,.85),rgba(255,255,255,.18));
+ box-shadow:inset 0 1px 1px light-dark(rgba(255,255,255,.95),rgba(255,255,255,.25)),inset 0 -6px 12px -6px light-dark(rgba(47,79,111,.22),rgba(0,0,0,.5)),0 6px 18px -6px rgba(20,33,46,.28),0 1px 2px rgba(20,33,46,.12);
+ transition:transform .15s,box-shadow .2s,background .2s}
+html:not(.noglass) details>summary{border:0;border-radius:11px}
+html:not(.noglass) .btn:hover,html:not(.noglass) nav.toc a:hover,html:not(.noglass) details>summary:hover{transform:translateY(-1px);box-shadow:inset 0 1px 1px light-dark(#fff,rgba(255,255,255,.3)),inset 0 -6px 12px -6px light-dark(rgba(47,79,111,.28),rgba(0,0,0,.55)),0 10px 24px -8px rgba(20,33,46,.35)}
+html:not(.noglass) .btn.pri{background:linear-gradient(160deg,light-dark(rgba(80,120,160,.95),rgba(143,179,214,.55)),light-dark(rgba(47,79,111,.88),rgba(47,79,111,.5)));color:#fff;border-color:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.25))}
+html:not(.noglass) details.why>summary{background:linear-gradient(160deg,light-dark(rgba(226,241,241,.9),rgba(92,195,199,.16)),light-dark(rgba(14,116,121,.10),rgba(92,195,199,.05)))}
+html:not(.noglass) details.comp>summary{background:linear-gradient(160deg,light-dark(rgba(255,241,227,.92),rgba(245,163,92,.16)),light-dark(rgba(185,80,15,.10),rgba(245,163,92,.05)))}
+html.noglass .btn,html.noglass nav.toc a{box-shadow:0 1px 0 var(--hi) inset,0 -2px 0 var(--lo) inset,0 3px 8px -2px rgba(20,33,46,.18)}
+#glass{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20}
+@media print{body{background:#fff}#glass{display:none!important}table,details,.card,.stat,.meta,pre{box-shadow:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3 3 6-6.3"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="m5.5 5.5 13 13"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h5l3 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2.8 8.5 4.6v9.2L12 21.2l-8.5-4.6V7.4z"/><path d="M3.8 7.6 12 12l8.2-4.4M12 12v9"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21.5c-4 0-7-2.7-7-6.6 0-3.8 3-5.8 4.2-9.4 1.5 1.5 2 3 2 4.6 1.4-.6 2.4-2.2 2.6-3.8 2.6 2.2 3.2 5.3 3.2 8.6 0 3.9-3 6.6-5 6.6z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke-linecap="round"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-2.5h6L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.8-8.8M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6.5M9 16h6.5" stroke-linecap="round"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.4v.1"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3.2 3.2 0 0 0 6 0zM17 7l-3 7a3.2 3.2 0 0 0 6 0z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></symbol>
+<symbol id="i-exp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></symbol>
+<symbol id="i-heat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="bar">
+  <div class="brand">FlexEtc South Phoenix · Operations Hub<small>4114 E Wood St, Phoenix, AZ 85040</small></div>
+  <button class="btn" id="theme" type="button" aria-label="Switch to dark mode" title="Light / dark mode"><svg><use href="#i-moon"/></svg></button>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="toc" aria-label="Sections">
+  <a href="#brief">Key details</a><a href="#sops">SOP library</a><a href="#conduct">Code of conduct</a><a href="#compliance">Compliance checklist</a><a href="#blueprint">SOP blueprint</a><a href="#sources">Sources</a>
+ </nav>
+ <div class="tools" role="toolbar" aria-label="Page controls">
+  <button class="btn pri" id="xall" type="button" aria-pressed="false"><svg><use href="#i-exp"/></svg>Expand all<span> sections</span></button>
+  <button class="btn" id="xwhy" type="button" aria-pressed="false"><svg style="color:var(--teal)"><use href="#i-info"/></svg>Why this matters</button>
+  <button class="btn" id="xcomp" type="button" aria-pressed="false"><svg style="color:var(--amber)"><use href="#i-scale"/></svg>Compliance notes</button>
+ </div>
+
+<main>
+<!-- 1. KEY DETAILS -->
+<section class="card" id="brief">
+ <div class="hero">
+  <div>
+   <span class="tag">Day-1 executive brief · Draft v1 · December 2026</span>
+   <h1 style="margin-top:12px">Ready to run FlexEtc South Phoenix from Day 1</h1>
+   <p class="mission">Site mission: give Phoenix's small product and service businesses a safe, compliant, fully run warehouse and workspace, so members spend their time on their business and never on the building.</p>
+   <p class="lede">Prepared by Corey McDaniel, Operations Manager. This hub pairs with the Excel launch workbook and the Operations Library (19 SOPs, signage list, forms).</p>
+  </div>
+  <svg viewBox="0 0 520 300" role="img" aria-label="Drawing of the 4114 E Wood St building with four dock doors">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5a35c" stop-opacity=".55"/><stop offset="1" stop-color="#f6f1e7" stop-opacity="0"/></linearGradient></defs>
+   <rect x="0" y="0" width="520" height="300" rx="12" fill="url(#sky)"/>
+   <circle cx="420" cy="70" r="34" fill="#f28c28" opacity=".85"/>
+   <path d="M0 210 C90 190 150 200 230 188 S390 178 520 196 V300 H0z" fill="#d9b48a" opacity=".55"/>
+   <rect x="40" y="96" width="440" height="140" rx="4" fill="#2f4f6f"/>
+   <rect x="40" y="96" width="440" height="16" fill="#24405b"/>
+   <rect x="40" y="226" width="440" height="10" fill="#1b3147"/>
+   <g fill="#e6edf5"><rect x="62" y="140" width="70" height="86"/><rect x="152" y="140" width="70" height="86"/><rect x="242" y="140" width="70" height="86"/><rect x="332" y="140" width="70" height="86"/></g>
+   <g stroke="#9fb6cc" stroke-width="2"><path d="M62 154h70M62 168h70M62 182h70M62 196h70M62 210h70M152 154h70M152 168h70M152 182h70M152 196h70M152 210h70M242 154h70M242 168h70M242 182h70M242 196h70M242 210h70M332 154h70M332 168h70M332 182h70M332 196h70M332 210h70"/></g>
+   <rect x="420" y="160" width="44" height="66" fill="#5cc3c7"/>
+   <g fill="#f5a35c"><rect x="62" y="226" width="70" height="6"/><rect x="152" y="226" width="70" height="6"/><rect x="242" y="226" width="70" height="6"/><rect x="332" y="226" width="70" height="6"/></g>
+   <g font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fffdf9" text-anchor="middle"><text x="97" y="132">DOCK 1</text><text x="187" y="132">DOCK 2</text><text x="277" y="132">DOCK 3</text><text x="367" y="132">DOCK 4</text><text x="442" y="152">LOBBY</text></g>
+   <text x="260" y="268" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#14212e" text-anchor="middle">4114 E WOOD ST · 10 MIN TO SKY HARBOR · 5 MIN TO I-10</text>
+  </svg>
+ </div>
+
+ <div class="stats" aria-label="Day-1 readiness metrics">
+  <div class="stat"><b>6</b><span>full hub SOPs, ready to train</span></div>
+  <div class="stat"><b>24</b><span>SOPs registered in the matrix</span></div>
+  <div class="stat"><b>28</b><span>30-60-90 milestones with owners</span></div>
+  <div class="stat"><b>14</b><span>leadership decisions queued</span></div>
+  <div class="stat"><b>16</b><span>violation codes with cure steps</span></div>
+ </div>
+
+ <div class="grid g2" style="margin-top:24px">
+  <div>
+   <h3>Facility snapshot</h3>
+   <table class="stack">
+    <thead><tr><th>Item</th><th>What I verified</th></tr></thead>
+    <tbody>
+     <tr><td>Address</td><td>4114 E Wood St, Phoenix, AZ 85040, south of Sky Harbor between downtown Phoenix and Tempe</td></tr>
+     <tr><td>Size</td><td>About 60,000 sq ft (internal figure). Listing shows 69,326 sq ft; launch press says 70,000. <span class="v">[VERIFY WITH LEADERSHIP]</span></td></tr>
+     <tr><td>Building</td><td>Built 1975, I-1 zoning, 16 ft clear, 9 drive-in doors plus truck-height docks (listing data) <span class="v">[VERIFY WITH CITY OF PHOENIX]</span> for Certificate of Occupancy</td></tr>
+     <tr><td>Opened</td><td>September 1, 2026; FlexEtc's seventh location</td></tr>
+     <tr><td>Hours</td><td>24/7 keycard access; community team Mon to Fri, 8:30 AM to 5:00 PM</td></tr>
+     <tr><td>Shared amenities</td><td>Truck-height and drive-up docks, pallet jacks, daily mail and package receiving, daily UPS / FedEx / USPS pickups, photo studio, podcast room, conference rooms, kitchen, EV chargers, printing</td></tr>
+     <tr><td>Billing model</td><td>One all-inclusive monthly rate: no NNN, no CAM, no utility bills</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div>
+   <h3>Membership tiers and published rates</h3>
+   <table class="stack">
+    <thead><tr><th>Tier</th><th>Rate</th><th>Source</th></tr></thead>
+    <tbody>
+     <tr><td>Access (coworking + dock access)</td><td>Not published <span class="v">[VERIFY WITH LEADERSHIP]</span></td><td>flexetc.com</td></tr>
+     <tr><td>Private Office (up to 3 people)</td><td>From $500/mo</td><td>flexetc.com</td></tr>
+     <tr><td>Labs (shared dock, pallet storage, staging)</td><td>From $650/mo nationally; earlier Phoenix page showed $750; not on the Phoenix page today <span class="v">[VERIFY WITH LEADERSHIP]</span></td><td>flexetc.com</td></tr>
+     <tr><td>Private Warehouse, under 500 sf</td><td>From $1,093/mo</td><td>Phoenix page</td></tr>
+     <tr><td>Private Warehouse, 500 to 999 sf</td><td>From $1,860/mo</td><td>Phoenix page</td></tr>
+     <tr><td>Private Warehouse, 1,000+ sf</td><td>From $3,300/mo</td><td>Phoenix page</td></tr>
+    </tbody>
+   </table>
+   <p class="note">Phoenix promotion: sign a 12-month term and 2 months are free, spread across the term, on every space type. A 6-month term is at the standard rate. Suites run 300 to 2,200+ sq ft on the Phoenix page (300 to 3,000 nationally).</p>
+  </div>
+ </div>
+
+ <h3 style="margin-top:24px">Top 5 Phoenix priorities for launch</h3>
+ <ul class="ic">
+  <li class="w"><svg><use href="#i-fire"/></svg><span><b>Cap storage at 12 ft.</b> Over 500 sq ft of storage above 12 ft needs a Phoenix F303 operational permit and a sprinkler review.</span></li>
+  <li class="w"><svg><use href="#i-box"/></svg><span><b>Control racking.</b> Any rack over 5'9" needs a City of Phoenix permit path (TRT/DOC/00701). No member installs without my sign-off.</span></li>
+  <li class="w"><svg><use href="#i-heat"/></svg><span><b>Plan for heat now.</b> Water, shade, fans and acclimatization on the dock and floor from May 1 to October 15, minimum.</span></li>
+  <li><svg><use href="#i-truck"/></svg><span><b>Run the shared dock tightly.</b> Bookings, chocks, pedestrian lanes and trained-operator rules keep four companies' freight from colliding.</span></li>
+  <li><svg><use href="#i-shield"/></svg><span><b>No keys without a COI.</b> Every Labs and warehouse member carries insurance naming FlexEtc before access is issued.</span></li>
+ </ul>
+
+ <details class="why"><summary><svg><use href="#i-info"/></svg>Why this matters</summary><div class="in">
+  <ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Our members are small e-commerce, trades and creative businesses whose inventory often includes cartons, plastics and batteries, the exact commodities the fire code limits.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>A shared building means one member's unpermitted rack or blocked aisle is everyone's risk, and FlexEtc's liability.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Phoenix summers put heat illness at the top of ADOSH's warehouse enforcement list.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Same-day move-in is the sales promise; a clean COI and orientation checklist is how we keep it safely.</span></li>
+  </ul>
+ </div></details>
+
+ <details class="comp"><summary><svg><use href="#i-scale"/></svg>Competitive benchmark (Phoenix metro)</summary><div class="in">
+  <div class="scroll"><table>
+   <thead><tr><th>Operator</th><th>Phoenix-area site</th><th>Published facts</th></tr></thead>
+   <tbody>
+    <tr><td>FlexEtc</td><td>4114 E Wood St, Phoenix</td><td>Warehouse from $1,093 (under 500 sf); 24/7 access and docks included; 2 months free on 12 months</td></tr>
+    <tr><td>Saltbox</td><td>910 W Carver Rd, Tempe</td><td>Warehouse from $540 (70 to 100 sf) to $7,430 (2,010 to 2,300 sf); Small 250 to 500 sf from $1,600; 24/7 access is a $299/mo add-on; month-to-month</td></tr>
+    <tr><td>Cubework</td><td>120 N 83rd Ave, Tolleson</td><td>127,185 sf building, 32 ft clear, 35 dock-high doors; units 300 to 50,000 sf; forklift rentals; pricing by request</td></tr>
+    <tr><td>ReadySpaces</td><td>None found in Arizona</td><td>No Arizona location turned up in my search (December 2026)</td></tr>
+   </tbody>
+  </table></div>
+  <p class="note">Takeaway: our under-500 sf entry rate sits below Saltbox's 250 to 500 sf tier, and 24/7 access is included rather than extra. Saltbox was running 50% off the first six months at the time of checking, so the promotion war is real.</p>
+ </div></details>
+</section>
+<!-- 2. SOP LIBRARY -->
+<section class="card" id="sops">
+ <div class="sec-h"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><h2>Complete site SOP library</h2><p class="lede">Six full procedures for the highest-risk work at this site. Each one opens to its steps, its reason and its legal basis. The other 18 SOPs live in the Operations Library and the SOP Master Matrix.</p></div></div>
+
+ <details class="sop"><summary><svg><use href="#i-key"/></svg>HUB-01 · Same-day move-in and COI verification</summary><div class="in">
+  <div class="meta"><div><b>Owner</b>Community team</div><div><b>Frequency</b>Each new member</div><div><b>Time</b>About 2 hours, start to keys</div><div><b>Records</b>Signed agreement, ID, COI, condition report, orientation sign-off</div></div>
+  <h4>Before the member arrives (same morning)</h4>
+  <ol class="steps">
+   <li>Confirm the signed member agreement, term (6 or 12 months) and promo terms are in the billing system.</li>
+   <li>Collect first payment and deposit; confirm they cleared.</li>
+   <li>Check photo ID for every named keycard holder.</li>
+   <li>Screen the business description against prohibited uses: hazmat, noisy production, raw food handling, cannabis.</li>
+   <li>Collect the COI. Warehouse and Labs members must name FlexEtc as additional insured at the national minimums <span class="v">[VERIFY WITH LEADERSHIP]</span>.</li>
+   <li>Log the COI expiry date in the member record and set a 30-day renewal reminder.</li>
+  </ol>
+  <h4>Suite and services</h4>
+  <ol class="steps">
+   <li>Walk the suite: clean, lights and outlets working, lock re-cored, sprinkler heads unobstructed.</li>
+   <li>Complete the Move-In Condition Report with at least 8 dated photos; member signs.</li>
+   <li>Issue one keycard per named person; assign access groups (perimeter, suite, dock, Labs, studios by booking).</li>
+   <li>Set up the mail and package profile, member portal, booking tool and Wi-Fi.</li>
+  </ol>
+  <h4>Orientation (30 minutes, on the floor)</h4>
+  <ol class="steps">
+   <li>Exits, extinguishers, the assembly point and how to report an emergency.</li>
+   <li>Dock booking, chocking, pedestrian lanes and the 24-hour staging rule.</li>
+   <li>Pallet jack demo; powered equipment is for trained operators only.</li>
+   <li>Storage limits: pallets 6 ft max, 18 in below sprinklers, no racks over 5'9" without approval.</li>
+   <li>Mail hours, studio and EV rules, after-hours access, how to file a work order.</li>
+   <li>Member signs the Code of Conduct; file it with the agreement.</li>
+  </ol>
+  <ul class="ic">
+   <li class="x"><svg><use href="#i-no"/></svg><span>No COI, no keycard for warehouse or Labs members. No exceptions without my written approval.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Day 7 and Day 30 check-ins: ask what is working and fix what is not.</span></li>
+  </ul>
+  <details class="why"><summary><svg><use href="#i-info"/></svg>Why this matters</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Problem: same-day move-in is the sales promise, and rushed move-ins skip the COI. Solution: the COI is step 5, before anything physical happens.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>The condition report with photos is what protects the deposit conversation at move-out.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Orientation is the only time every member hears the fire and dock rules from us directly.</span></li>
+  </ul></div></details>
+  <details class="comp"><summary><svg><use href="#i-scale"/></svg>Compliance notes</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-doc"/></svg><span>Arizona's residential landlord-tenant act does not cover commercial space; our rights come from the member agreement and A.R.S. Title 33, Chapter 3. <span class="v">[VERIFY WITH LEADERSHIP]</span> whether the agreement is a lease or a license, since it changes notice and removal steps.</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>Phoenix collects transaction privilege tax on commercial rentals: 2.80% plus a 0.10% commercial lease add-on (ADOR Phoenix profile). <span class="v">[VERIFY WITH LEADERSHIP]</span> how it shows on member invoices.</span></li>
+  </ul></div></details>
+ </div></details>
+
+ <details class="sop"><summary><svg><use href="#i-truck"/></svg>HUB-02 · Shared loading dock and pallet jack safety</summary><div class="in">
+  <div class="meta"><div><b>Owner</b>Operations Manager</div><div><b>Frequency</b>Every truck and every lift</div><div><b>Carrier hours</b>7:00 AM to 7:00 PM, Mon to Fri</div><div><b>Records</b>Dock log, operator training records, red-tag log</div></div>
+  <h4>Booking and arrival</h4>
+  <ol class="steps">
+   <li>Members book a dock door in the portal; standard window is 90 minutes <span class="v">[VERIFY WITH LEADERSHIP]</span>.</li>
+   <li>Driver checks in at the dock bell or community desk; staff assign the door and log arrival time.</li>
+   <li>Trailer backs in square; engine off; wheels chocked or vehicle restraint engaged before anyone enters.</li>
+   <li>If the tractor detaches, a trailer jack stand goes under the nose.</li>
+   <li>Check the trailer floor for holes or soft spots before any pallet jack rolls in.</li>
+  </ol>
+  <h4>Loading</h4>
+  <ol class="steps">
+   <li>Lower the leveler or plate; confirm its rating covers the load and that it is fully seated.</li>
+   <li>Pedestrians stay behind the painted lane while equipment moves.</li>
+   <li>Inspect the pallet jack before use: wheels, forks, handle, hydraulics. Red-tag any defect.</li>
+   <li>Push, do not pull, where practical. Never ride. Respect the load rating on the jack.</li>
+   <li>Powered pallet jacks and forklifts: trained, evaluated, FlexEtc-authorized operators only; keys stay with staff.</li>
+  </ol>
+  <h4>Closing out</h4>
+  <ol class="steps">
+   <li>Raise the leveler, close the door, then remove chocks; log departure time.</li>
+   <li>Staging clears within 24 hours or moves to receiving and is billed per the fee schedule.</li>
+   <li>Return pallet jacks to their marked spot; electric units go on charge in the charging area only.</li>
+  </ol>
+  <ul class="ic">
+   <li class="x"><svg><use href="#i-no"/></svg><span>Never jump off the dock. Use the stairs.</span></li>
+   <li class="w"><svg><use href="#i-heat"/></svg><span>May to October: water at every door, rotate dock work to the morning, watch for heat stress.</span></li>
+  </ul>
+  <details class="why"><summary><svg><use href="#i-info"/></svg>Why this matters</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Problem: trailer creep and early pull-aways are a leading cause of dock fatalities. Solution: chocks in before work, out only after the door closes.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Several companies share four doors; the booking window and the turnaround log stop disputes before they start.</span></li>
+  </ul></div></details>
+  <details class="comp"><summary><svg><use href="#i-scale"/></svg>Compliance notes</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-doc"/></svg><span>29 CFR 1910.178(k)(1): brakes set and wheels chocked on trucks and trailers being loaded by powered industrial trucks.</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>29 CFR 1910.178(l): operator training and performance evaluation before use, re-evaluation at least every 3 years. 1910.178(q)(7): examine trucks before each shift.</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>29 CFR 1910.178(g): battery charging areas need ventilation, no smoking and, for flooded lead-acid batteries, eyewash per 1910.151(c).</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>29 CFR 1910.176(a): permanent aisles marked with safe clearance; 1910.28(b)(1): fall protection at open dock edges 4 ft or higher when not actively loading.</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>Arizona is an OSHA state plan; ADOSH enforces these standards. <span class="v">[VERIFY WITH LEADERSHIP]</span> whether any forklifts or powered jacks are on site.</span></li>
+  </ul></div></details>
+ </div></details>
+
+ <details class="sop"><summary><svg><use href="#i-mail"/></svg>HUB-03 · Mailroom and daily carrier chain-of-custody</summary><div class="in">
+  <div class="meta"><div><b>Owner</b>Community team</div><div><b>Frequency</b>Daily, business days</div><div><b>Pickups</b>UPS, FedEx, USPS daily</div><div><b>Records</b>Package log, signature log, held-package list</div></div>
+  <h4>Inbound</h4>
+  <ol class="steps">
+   <li>Only staff sign for deliveries; count pieces against the carrier's manifest before signing.</li>
+   <li>Photograph visible damage before signing; note it on the carrier's device or paper.</li>
+   <li>Scan or log every item: date, time, carrier, tracking number, member, piece count, condition.</li>
+   <li>Store in the locked mailroom by member; pallets go to the receiving zone with a member label.</li>
+   <li>Notify the member the same day through the portal.</li>
+  </ol>
+  <h4>Release and outbound</h4>
+  <ol class="steps">
+   <li>Release only to the member or a named authorized person; capture a signature or keycard scan.</li>
+   <li>Outbound packages arrive labeled at the outbound shelf before the posted pickup cutoff.</li>
+   <li>Hand off to each carrier, get a scan, and log the count per carrier.</li>
+   <li>Packages held over 7 days: second notice, then return to sender per the member agreement.</li>
+  </ol>
+  <ul class="ic">
+   <li class="x"><svg><use href="#i-no"/></svg><span>No hazmat-labeled packages accepted for members. Refuse and log.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Daily volume per carrier goes into the KPI log; it sizes staffing and pickup times.</span></li>
+  </ul>
+  <details class="why"><summary><svg><use href="#i-info"/></svg>Why this matters</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Problem: a missing package becomes a "you lost it" dispute. Solution: a log entry at every hand-off proves where it was and who had it.</span></li>
+  </ul></div></details>
+  <details class="comp"><summary><svg><use href="#i-scale"/></svg>Compliance notes</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-doc"/></svg><span>A business that receives USPS mail for others at its address operates as a Commercial Mail Receiving Agency under USPS rules (Domestic Mail Manual 508.1.8), with PS Form 1583 for each member. <span class="v">[VERIFY WITH LEADERSHIP]</span> FlexEtc's CMRA status for Phoenix before advertising mail service.</span></li>
+  </ul></div></details>
+ </div></details>
+
+ <details class="sop"><summary><svg><use href="#i-fire"/></svg>HUB-04 · Phoenix fire code, racking and hazmat compliance</summary><div class="in">
+  <div class="meta"><div><b>Owner</b>Operations Manager</div><div><b>Frequency</b>Monthly walk; each new rack</div><div><b>Authority</b>Phoenix Fire Prevention; Planning &amp; Development</div><div><b>Records</b>Rack register, storage height log, walk photos, notices</div></div>
+  <h4>House limits (apply everywhere)</h4>
+  <ul class="ic">
+   <li class="w"><svg><use href="#i-warn"/></svg><span>Top of storage 12 ft maximum anywhere in the building.</span></li>
+   <li class="w"><svg><use href="#i-warn"/></svg><span>18 in clear below sprinkler deflectors; 36 in clear in front of electrical panels.</span></li>
+   <li class="w"><svg><use href="#i-warn"/></svg><span>Pallets 6 ft max in Labs; wrapped, stable and labeled.</span></li>
+   <li class="w"><svg><use href="#i-warn"/></svg><span>No racks over 5'9" without my approval and a confirmed permit path.</span></li>
+  </ul>
+  <h4>Monthly walk</h4>
+  <ol class="steps">
+   <li>Walk every Labs area, staging zone and, with 24 hours' notice, every warehouse suite.</li>
+   <li>Measure the tallest stack in each area; log height and photo.</li>
+   <li>Check sprinkler clearance, exit paths, aisle widths and extinguisher access.</li>
+   <li>Look for prohibited goods: flammable liquids, compressed gas, bulk aerosols, bulk lithium batteries, cannabis.</li>
+   <li>Inspect racks: bent uprights, missing beam locks, missing load plaques. Unload and tag out damaged bays the same day.</li>
+   <li>Issue written cure notices using the violation codes in the fee schedule; re-inspect at the cure date.</li>
+  </ol>
+  <h4>New racking request</h4>
+  <ol class="steps">
+   <li>Member submits height, depth, load per level and anchor plan.</li>
+   <li>5'9" or under: approve if the plaque rating and anchors check out.</li>
+   <li>Over 5'9" up to 12 ft with 2,500 lb or less per level: Permit by Inspection may apply; confirm with Planning &amp; Development.</li>
+   <li>Anything larger: full PDD and fire permits before install.</li>
+   <li>Log the rack in the rack register with photos and the permit number.</li>
+  </ol>
+  <details class="why"><summary><svg><use href="#i-info"/></svg>Why this matters</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Problem: small members stack higher as they grow, and a single 14 ft row can push the building into high-piled storage. Solution: a hard 12 ft house cap and a monthly measured walk.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>The sprinkler system was designed for a specific storage height and commodity; exceeding it can mean a fire it cannot control.</span></li>
+  </ul></div></details>
+  <details class="comp"><summary><svg><use href="#i-scale"/></svg>Compliance notes</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-doc"/></svg><span>Phoenix enforces the 2024 International Fire Code with Phoenix Amendments.</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>High-piled storage: top of storage over 12 ft, or over 6 ft for high-hazard commodities such as Group A plastics, tires, flammable liquids and idle pallets (Phoenix TRT/DOC/00339, rev. 06/25).</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>An F303 operational permit is required for more than 500 sq ft, including aisles, of high-piled storage. Fee: $150 per hour, 1-hour minimum (Fire Prevention Fee Schedule eff. 5-4-2024). New high-piled layouts also need an F102 construction permit through PDD.</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>Racking: up to 5'-9" exempt (IBC 105.2); over 5'-9" up to 12'-0" and 2,500 lb per level may be Permit by Inspection; all others need PDD and fire permits (TRT/DOC/00701, rev. 3/7/2022).</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>IFC 315.3.1: storage at least 18 in below sprinkler deflectors. 29 CFR 1910.303(g): working space at electrical equipment.</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>Hazardous materials over IFC exempt amounts need a Phoenix hazardous materials operational permit ($150/hr, 2-hour minimum). <span class="v">[VERIFY WITH CITY OF PHOENIX]</span> the commodity classification of member inventory at the first Fire Prevention inspection.</span></li>
+  </ul></div></details>
+ </div></details>
+
+ <details class="sop"><summary><svg><use href="#i-cam"/></svg>HUB-05 · Photo/podcast studio and EV charger governance</summary><div class="in">
+  <div class="meta"><div><b>Owner</b>Community team</div><div><b>Frequency</b>Each booking or charge</div><div><b>Blocks</b>30-minute bookings, 15-minute resets</div><div><b>Records</b>Booking history, damage log, EV use log</div></div>
+  <h4>Studios</h4>
+  <ol class="steps">
+   <li>All bookings go through the portal calendar; members use their plan's included hours first.</li>
+   <li>Before each booking, staff check lights, backdrops, microphones, recorder and cables.</li>
+   <li>No-show after 15 minutes releases the room.</li>
+   <li>Member resets the room: backdrops rolled, lights off, cables coiled, trash out.</li>
+   <li>Staff check within the hour; log damage or missing items and apply the cleaning fee if needed.</li>
+   <li>Outside guests sign in as visitors and stay with the host member.</li>
+  </ol>
+  <h4>EV chargers</h4>
+  <ol class="steps">
+   <li>EV stalls are for vehicles actively charging only.</li>
+   <li>2-hour limit while charging <span class="v">[VERIFY WITH LEADERSHIP]</span>; move the car when charging ends.</li>
+   <li>Inspect cables, connectors and signs weekly; damaged units are tagged out and a work order opened.</li>
+   <li>Never use extension cords or adapters not supplied by FlexEtc.</li>
+  </ol>
+  <details class="why"><summary><svg><use href="#i-info"/></svg>Why this matters</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Problem: shared studios decline fast when nobody owns the reset. Solution: member reset plus a staff check within the hour, tied to the cleaning fee.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>EV stalls blocked by non-charging cars are a top complaint in shared lots.</span></li>
+  </ul></div></details>
+  <details class="comp"><summary><svg><use href="#i-scale"/></svg>Compliance notes</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-doc"/></svg><span>Studios used by 50 or more people become assembly rooms that need a posted maximum occupancy (IFC 1004.9).</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>Keep an accessible route to studios and EV stalls per the 2010 ADA Standards. <span class="v">[VERIFY WITH LEADERSHIP]</span> who owns and services the chargers and how use is billed.</span></li>
+  </ul></div></details>
+ </div></details>
+
+ <details class="sop"><summary><svg><use href="#i-shield"/></svg>HUB-06 · 24/7 access and incident escalation</summary><div class="in">
+  <div class="meta"><div><b>Owner</b>Operations Manager</div><div><b>Frequency</b>Ongoing; monthly audit</div><div><b>On call</b>After-hours number in the portal</div><div><b>Records</b>Keycard register, incident reports, camera requests</div></div>
+  <h4>Access</h4>
+  <ol class="steps">
+   <li>One keycard per named person; never a master credential for a member.</li>
+   <li>Lost card: deactivate on the spot, then replace and charge the fee.</li>
+   <li>Monthly: compare active cards with the active member list and remove the rest.</li>
+   <li>Cameras cover entrances, lot, dock, Labs and common areas, never restrooms or inside suites; video only.</li>
+   <li>Suite entry needs 24 hours' notice except in an emergency; log date, time, reason and staff.</li>
+  </ol>
+  <h4>Escalation ladder</h4>
+  <div class="scroll"><table>
+   <thead><tr><th>Level</th><th>Examples</th><th>First call</th><th>Then</th></tr></thead>
+   <tbody>
+    <tr><td>P1 life safety</td><td>Fire, injury, gas smell, violence, break-in in progress</td><td>911</td><td>Ops Manager, then leadership within 1 hour</td></tr>
+    <tr><td>P1 building</td><td>Alarm, sprinkler flow, power loss, HVAC failure in summer, flooding</td><td>On-call phone</td><td>Ops Manager; vendor dispatched in 4 hours</td></tr>
+    <tr><td>P2</td><td>Dock door stuck, access system down, break-in found after the fact</td><td>On-call phone</td><td>Ops Manager same day; police report if property crime</td></tr>
+    <tr><td>P3</td><td>Noise, parking, cleanliness, member dispute</td><td>Work order or portal</td><td>Next business day</td></tr>
+   </tbody>
+  </table></div>
+  <ol class="steps">
+   <li>Life safety first: call 911, evacuate if needed, meet responders at the main entrance.</li>
+   <li>Do not confront intruders. Observe from a safe place and report.</li>
+   <li>Write the incident report within 24 hours; near misses too.</li>
+   <li>Serious injury or death: notify ADOSH within the federal timelines below and preserve the scene.</li>
+  </ol>
+  <details class="why"><summary><svg><use href="#i-info"/></svg>Why this matters</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Problem: 24/7 access with staff on site only 8.5 hours a day. Solution: a clear ladder so members know who to call and staff know what to do first.</span></li>
+  </ul></div></details>
+  <details class="comp"><summary><svg><use href="#i-scale"/></svg>Compliance notes</summary><div class="in"><ul class="ic">
+   <li><svg><use href="#i-doc"/></svg><span>29 CFR 1910.38: written Emergency Action Plan with alarm, evacuation routes, assembly point and accountability.</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>29 CFR 1904.39: report a work-related fatality within 8 hours; in-patient hospitalization, amputation or loss of an eye within 24 hours.</span></li>
+   <li><svg><use href="#i-doc"/></svg><span>Arizona is a one-party consent state for audio recording; keep common-area cameras video only. <span class="v">[VERIFY WITH CITY OF PHOENIX]</span> whether the monitored alarm needs a city alarm permit.</span></li>
+  </ul></div></details>
+ </div></details>
+</section>
+<!-- 3. CODE OF CONDUCT -->
+<section class="card" id="conduct">
+ <div class="sec-h"><div class="ico"><svg><use href="#i-scale"/></svg></div><div><h2>Member code of conduct and warehouse rules</h2><p class="lede">Handed to every member at orientation and signed before keys are issued. Print this card on its own.</p></div></div>
+ <details><summary><svg><use href="#i-doc"/></svg>Open the member handout</summary><div class="in handout">
+  <h3>FlexEtc South Phoenix · Member Code of Conduct</h3>
+  <p class="note">4114 E Wood St, Phoenix, AZ 85040 · Version 1, December 2026 · Prepared by Corey McDaniel</p>
+  <h4>Safety first</h4>
+  <ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Keep exits, aisles, electrical panels and extinguishers clear at all times.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Keep everything 18 inches below sprinkler heads; nothing stacked over 12 ft anywhere.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Pallets in Labs are 6 ft max, wrapped, stable and labeled with your name.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Ask before installing any racking. Racks over 5'9" need city approval.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Report spills, damage, injuries and near misses to the community team right away.</span></li>
+  </ul>
+  <h4>Dock and equipment</h4>
+  <ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Book the dock; clear staging within 24 hours.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Every trailer is chocked before loading.</span></li>
+   <li class="x"><svg><use href="#i-no"/></svg><span>Never ride a pallet jack or jump off the dock.</span></li>
+   <li class="x"><svg><use href="#i-no"/></svg><span>No powered equipment unless FlexEtc has your training records on file.</span></li>
+  </ul>
+  <h4>Not allowed in the building</h4>
+  <ul class="ic">
+   <li class="x"><svg><use href="#i-no"/></svg><span>Hazardous materials, flammable liquids, compressed gas, bulk aerosols or bulk lithium batteries.</span></li>
+   <li class="x"><svg><use href="#i-no"/></svg><span>Cannabis products, raw food handling or noisy production.</span></li>
+   <li class="x"><svg><use href="#i-no"/></svg><span>Smoking or vaping inside or within 20 ft of any entrance.</span></li>
+  </ul>
+  <h4>Access and neighbors</h4>
+  <ul class="ic">
+   <li><svg><use href="#i-ok"/></svg><span>Your keycard is yours alone. No tailgating, lending or propped doors.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Guests sign in and stay with you.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Keep your insurance certificate current; we will remind you 30 days before it expires.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Reset studios and conference rooms after use; respect booking times.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>EV stalls are for cars that are charging.</span></li>
+   <li><svg><use href="#i-ok"/></svg><span>Keep noise and music inside your suite; clean up in the kitchen.</span></li>
+  </ul>
+  <h4>If a rule is broken</h4>
+  <p>Most issues start with a friendly reminder. Life-safety issues (blocked exits, storage near sprinklers, prohibited materials) must be fixed the same day. Repeat issues follow the cure notice and fee steps in your member agreement.</p>
+  <h4>Emergencies</h4>
+  <p>Life safety: call 911 first. After hours: the on-call number posted at the community desk and in the member portal.</p>
+  <div class="sig"><div>Member company and suite</div><div>Name</div><div>Signature</div><div>Date</div></div>
+ </div></details>
+</section>
+
+<!-- 4. COMPLIANCE CHECKLIST -->
+<section class="card" id="compliance">
+ <div class="sec-h"><div class="ico"><svg><use href="#i-shield"/></svg></div><div><h2>Phoenix, AZ and ADOSH / OSHA compliance checklist</h2><p class="lede">Tick items as they are confirmed. Ticks are saved in this browser only.</p></div></div>
+ <p style="margin:0"><b id="pc">0 of 0</b> confirmed</p>
+ <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+
+ <details><summary><svg><use href="#i-fire"/></svg>City of Phoenix: fire and building</summary><div class="in chk">
+  <label><input type="checkbox" data-k="f1"><span><span class="t">Certificate of Occupancy and occupancy classification on file for the current use</span><small>Phoenix PDD. <span class="v">[VERIFY WITH CITY OF PHOENIX]</span> that the use matches multi-tenant warehouse and office.</small></span></label>
+  <label><input type="checkbox" data-k="f2"><span><span class="t">House storage cap of 12 ft enforced, or F303 high-piled permit held</span><small>F303 needed over 500 sq ft of high-piled storage; $150/hr, 1-hr minimum (fee schedule eff. 5-4-2024).</small></span></label>
+  <label><input type="checkbox" data-k="f3"><span><span class="t">Rack register complete; any rack over 5'9" permitted or removed</span><small>Phoenix TRT/DOC/00701.</small></span></label>
+  <label><input type="checkbox" data-k="f4"><span><span class="t">18 in clearance below all sprinkler deflectors</span><small>IFC 315.3.1.</small></span></label>
+  <label><input type="checkbox" data-k="f5"><span><span class="t">Sprinkler, fire alarm, extinguisher and backflow inspections current; tags on site</span><small>IFC 901.6; NFPA 25, 72, 10.</small></span></label>
+  <label><input type="checkbox" data-k="f6"><span><span class="t">Exit signs lit, emergency lights tested monthly, exits unlocked from inside</span><small>29 CFR 1910.37; IFC Chapter 10.</small></span></label>
+  <label><input type="checkbox" data-k="f7"><span><span class="t">Fire lanes marked and clear; riser, FACP and FDC signed</span><small>IFC 503, 509, 912.</small></span></label>
+  <label><input type="checkbox" data-k="f8"><span><span class="t">Hot work permit process in place for contractors</span><small>IFC Chapter 35; Phoenix hot work operational permit ($150/hr, 1-hr minimum).</small></span></label>
+ </div></details>
+
+ <details><summary><svg><use href="#i-shield"/></svg>ADOSH / OSHA 29 CFR 1910</summary><div class="in chk">
+  <label><input type="checkbox" data-k="o1"><span><span class="t">Written Emergency Action Plan and fire prevention plan; evacuation maps posted</span><small>29 CFR 1910.38 and 1910.39.</small></span></label>
+  <label><input type="checkbox" data-k="o2"><span><span class="t">Exit access at least 28 in wide at every point; exit routes unobstructed</span><small>29 CFR 1910.36(g)(2); 1910.37(a)(3).</small></span></label>
+  <label><input type="checkbox" data-k="o3"><span><span class="t">Permanent aisles and dock pedestrian lanes marked with safe clearance</span><small>29 CFR 1910.176(a); 1910.22.</small></span></label>
+  <label><input type="checkbox" data-k="o4"><span><span class="t">Powered industrial truck training, evaluation and 3-year re-evaluation on file</span><small>29 CFR 1910.178(l). <span class="v">[VERIFY WITH LEADERSHIP]</span> whether powered units are on site.</small></span></label>
+  <label><input type="checkbox" data-k="o5"><span><span class="t">Wheel chocks or restraints at every dock door</span><small>29 CFR 1910.178(k)(1).</small></span></label>
+  <label><input type="checkbox" data-k="o6"><span><span class="t">HazCom program: chemical inventory, SDS binder, labels, staff training</span><small>29 CFR 1910.1200.</small></span></label>
+  <label><input type="checkbox" data-k="o7"><span><span class="t">36 in working space at electrical panels</span><small>29 CFR 1910.303(g).</small></span></label>
+  <label><input type="checkbox" data-k="o8"><span><span class="t">First aid kit; eyewash where corrosives or flooded batteries are present</span><small>29 CFR 1910.151(b) and (c).</small></span></label>
+  <label><input type="checkbox" data-k="o9"><span><span class="t">Injury and illness records; 300A summary posted Feb 1 to Apr 30</span><small>29 CFR 1904 (if 11+ employees and not exempt); 1904.39 reporting within 8 or 24 hours.</small></span></label>
+  <label><input type="checkbox" data-k="o10"><span><span class="t">Heat illness plan: water, rest, shade, acclimatization, training (May 1 to Oct 15 minimum)</span><small>ADOSH heat emphasis and general duty (A.R.S. 23-403). <span class="v">[VERIFY WITH LEADERSHIP]</span> whether a final Arizona heat rule now applies.</small></span></label>
+ </div></details>
+
+ <details><summary><svg><use href="#i-doc"/></svg>Arizona employment postings and smoke-free</summary><div class="in chk">
+  <label><input type="checkbox" data-k="a1"><span><span class="t">Arizona and federal poster set in a staff area (minimum wage and paid sick time, ADOSH, workers' comp, unemployment, E-Verify)</span><small>Full list with citations in Operations Library SIG-01. <span class="v">[VERIFY WITH LEADERSHIP]</span> the Phoenix employer of record.</small></span></label>
+  <label><input type="checkbox" data-k="a2"><span><span class="t">Smoke-Free Arizona sign at every entrance, including dock and drive-in doors</span><small>A.R.S. 36-601.01; A.A.C. R9-2-105.</small></span></label>
+ </div></details>
+
+ <details><summary><svg><use href="#i-box"/></svg>Environmental and hazardous materials (Arizona and Maricopa County)</summary><div class="in chk">
+  <label><input type="checkbox" data-k="e1"><span><span class="t">Prohibited-materials rule in every member agreement and enforced on quarterly walks</span><small>Keeps the site below IFC exempt amounts and out of hazmat permits.</small></span></label>
+  <label><input type="checkbox" data-k="e2"><span><span class="t">EPCRA Tier II check: any hazardous chemical over reporting thresholds, including sulfuric acid in lead-acid forklift batteries</span><small>40 CFR 370; reports to the Arizona Emergency Response Commission by March 1. <span class="v">[VERIFY WITH LEADERSHIP]</span> battery count and type.</small></span></label>
+  <label><input type="checkbox" data-k="e3"><span><span class="t">Universal waste (lamps, batteries) collected and recycled by a licensed vendor</span><small>40 CFR 273; ADEQ.</small></span></label>
+  <label><input type="checkbox" data-k="e4"><span><span class="t">Nothing washed or dumped into storm drains in the lot or truck court</span><small>Phoenix stormwater rules. <span class="v">[VERIFY WITH CITY OF PHOENIX]</span> any site-specific stormwater permit.</small></span></label>
+  <label><input type="checkbox" data-k="e5"><span><span class="t">Dust control permit checked before any lot grading or earthmoving</span><small>Maricopa County Air Quality Department. <span class="v">[VERIFY WITH CITY OF PHOENIX]</span> and the County for the acreage threshold before any project.</small></span></label>
+ </div></details>
+
+ <details><summary><svg><use href="#i-key"/></svg>Commercial occupancy, tax and accessibility</summary><div class="in chk">
+  <label><input type="checkbox" data-k="c1"><span><span class="t">Member agreement reviewed by counsel for Arizona commercial use (lease vs. license, notice, lien, removal)</span><small>A.R.S. Title 33, Chapter 3. <span class="v">[VERIFY WITH LEADERSHIP]</span></small></span></label>
+  <label><input type="checkbox" data-k="c2"><span><span class="t">Phoenix commercial rental TPT collected and remitted</span><small>2.80% (code 213, eff. 7/1/2025) plus 0.10% commercial lease add-on, per ADOR.</small></span></label>
+  <label><input type="checkbox" data-k="c3"><span><span class="t">COI on file for every warehouse and Labs member and every vendor</span><small>Member agreement; vendor register.</small></span></label>
+  <label><input type="checkbox" data-k="c4"><span><span class="t">Contractors hold an Arizona ROC license where the work requires it</span><small>Arizona Registrar of Contractors.</small></span></label>
+  <label><input type="checkbox" data-k="c5"><span><span class="t">Accessible parking, entrance, route and restroom signage in place</span><small>2010 ADA Standards 208, 216, 502, 703.</small></span></label>
+  <label><input type="checkbox" data-k="c6"><span><span class="t">Towing sign at lot entrances before any vehicle is towed</span><small>Arizona and Phoenix towing rules; tow contractor supplies compliant signs.</small></span></label>
+ </div></details>
+</section>
+
+<!-- 5. BLUEPRINT -->
+<section class="card" id="blueprint">
+ <div class="sec-h"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><h2>Standardized SOP blueprint</h2><p class="lede">Every new procedure at this site uses this structure, so staff always find the same parts in the same place. A printable version is the last tab of the Excel workbook.</p></div></div>
+ <ul class="ic">
+  <li><svg><use href="#i-ok"/></svg><span>One SOP, one task. If it needs two owners, it is two SOPs.</span></li>
+  <li><svg><use href="#i-ok"/></svg><span>Steps start with a verb and fit on one line.</span></li>
+  <li><svg><use href="#i-ok"/></svg><span>Cite only verified code sections; otherwise mark it for verification.</span></li>
+  <li><svg><use href="#i-ok"/></svg><span>Review yearly and after any incident; log every change.</span></li>
+ </ul>
+ <details><summary><svg><use href="#i-doc"/></svg>Open the blueprint</summary><div class="in">
+  <button class="btn" id="copy" type="button">Copy blueprint text</button> <span id="copied" class="note" role="status"></span>
+<pre id="bp">FLEXETC SOUTH PHOENIX · STANDARD OPERATING PROCEDURE
+SOP ID: (category prefix + number, e.g. FAC-04)
+Title:
+Category: Safety & Fire Code | Dock & Carrier Logistics | Patron Onboarding & COI | Creative Studios & Shared Amenities | Facilities & HVAC PM
+Owner:                    Approver:
+Version:                  Effective date:
+Review cycle:             Next review:
+
+1. PURPOSE: one sentence on what this prevents or delivers.
+2. SCOPE: who, where and when it applies.
+3. REGULATORY BASIS: verified citations only. Unconfirmed items are marked
+   VERIFY WITH CITY OF PHOENIX or VERIFY WITH LEADERSHIP, with what to check.
+4. DEFINITIONS:
+5. ROLES: who does each part; who covers when they are out.
+6. PPE, TOOLS AND SYSTEMS:
+7. WHY THIS MATTERS: the problem this solves and the risk if skipped.
+8. PROCEDURE
+   Step | Action (verb first) | Responsible | Safety / key point | Record created
+   1 |
+   2 |
+   3 |
+9. ESCALATION: who to call, in what order, by when.
+10. RECORDS KEPT: what, where, how long.
+11. RELATED SOPS, FORMS AND SIGNS:
+12. KPIs: how we know it works.
+13. REVISION HISTORY: version, date, changed by, what changed.
+14. APPROVAL: written by / approved by Ops Manager / approved by leadership.
+15. TRAINING SIGN-OFF: staff name, signature, date, trainer.
+
+Prepared by Corey McDaniel</pre>
+ </div></details>
+</section>
+
+<!-- SOURCES -->
+<section class="card" id="sources">
+ <div class="sec-h"><div class="ico"><svg><use href="#i-info"/></svg></div><div><h2>Sources</h2><p class="lede">Pages checked December 1 to 2, 2026.</p></div></div>
+ <details><summary><svg><use href="#i-doc"/></svg>Show all sources</summary><div class="in">
+  <ul class="ic">
+   <li><svg><use href="#i-doc"/></svg><span><a href="https://hub.flexetc.com/phoenix">FlexEtc Phoenix page</a> (rates, promotion, amenities) and <a href="https://www.flexetc.com/">flexetc.com</a> tier pages</span></li>
+   <li><svg><use href="#i-doc"/></svg><span><a href="https://inbusinessphx.com/?p=192630">In Business Magazine launch article</a>; <a href="https://warecre.com/property/phoenix/flex-etc-phoenix-4114-e-wood-st/">property listing</a></span></li>
+   <li><svg><use href="#i-doc"/></svg><span><a href="https://web-prod.phoenix.gov/content/dam/phoenix/pddsite/documents/trt/external/dsd_trt_pdf_00701.pdf">Phoenix TRT/DOC/00701 Storage Racking</a>; <a href="https://www.phoenix.gov/pddsite/Documents/TRT/dsd_trt_pdf_00339.pdf">TRT/DOC/00339 High Pile Storage</a></span></li>
+   <li><svg><use href="#i-doc"/></svg><span><a href="https://pilot.phoenix.gov/firesite/Documents/Application%20-%20High%20Piled%20Storage%20F303.pdf">F303 permit application</a>; <a href="https://phoenix.gov/firesite/Documents/Fire%20Prevention%20Fee%20Schedule%20eff%205-4-2024.pdf">Fire Prevention Fee Schedule</a>; <a href="https://www.phoenix.gov/content/dam/phoenix/firesite/documents/2024%20Phoenix%20Fire%20Code%20Packet.pdf">2024 Phoenix Fire Code packet</a></span></li>
+   <li><svg><use href="#i-doc"/></svg><span><a href="https://azdor.gov/model-city-tax-code/city-profile/phoenix">ADOR Phoenix city tax profile</a></span></li>
+   <li><svg><use href="#i-doc"/></svg><span><a href="https://www.saltbox.com/location/phoenix">Saltbox Phoenix (Tempe)</a>; <a href="https://www.commercialsearch.com/commercial-property/us/az/tolleson/cubework-phoenix-suite-100">Cubework Phoenix listing</a></span></li>
+   <li><svg><use href="#i-doc"/></svg><span>29 CFR 1904 and 1910 (OSHA, enforced in Arizona by ADOSH); 2010 ADA Standards; A.R.S. 36-601.01</span></li>
+  </ul>
+ </div></details>
+</section>
+</main>
+<button class="btn" id="glass" type="button" aria-pressed="true" title="Turn the glass look on or off">Glass look: on</button>
+<footer>FlexEtc South Phoenix · 4114 E Wood St, Phoenix, AZ 85040 · Operations Hub, Draft v1, December 2026 · Prepared by Corey McDaniel</footer>
+</div>
+<script>
+{
+const root=document.documentElement, tb=document.getElementById('theme');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const sys=matchMedia('(prefers-color-scheme: dark)');
+let mode=store.get('fx-mode')||'light';
+const isDark=()=>mode?mode==='dark':(root.dataset.theme?root.dataset.theme==='dark':sys.matches);
+const apply=()=>{root.classList.toggle('m-dark',mode==='dark');root.classList.toggle('m-light',mode==='light');const d=isDark();tb.innerHTML='<svg><use href="#i-'+(d?'sun':'moon')+'"/></svg>';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');tb.setAttribute('aria-pressed',String(d))};
+apply();
+tb.addEventListener('click',()=>{mode=isDark()?'light':'dark';store.set('fx-mode',mode);apply()});
+sys.addEventListener('change',apply);
+new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+const gb=document.getElementById('glass');let glass=store.get('fx-glass')!=='off';
+const gapply=()=>{root.classList.toggle('noglass',!glass);gb.textContent='Glass look: '+(glass?'on':'off');gb.setAttribute('aria-pressed',String(glass))};
+gapply();gb.addEventListener('click',()=>{glass=!glass;store.set('fx-glass',glass?'on':'off');gapply()});
+
+const all=()=>[...document.querySelectorAll('main details')];
+const xa=document.getElementById('xall');
+xa.addEventListener('click',()=>{const open=xa.getAttribute('aria-pressed')!=='true';all().forEach(d=>d.open=open);xa.setAttribute('aria-pressed',String(open));xa.firstElementChild.nextSibling.textContent=open?'Collapse all':'Expand all';syncKind()});
+function kind(btn,cls){btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-pressed')!=='true';document.querySelectorAll('details.'+cls).forEach(d=>{d.open=open;if(open){let p=d.parentElement.closest('details');while(p){p.open=true;p=p.parentElement.closest('details')}}});btn.setAttribute('aria-pressed',String(open));if(open){const f=document.querySelector('details.'+cls);}})}
+const xw=document.getElementById('xwhy'),xc=document.getElementById('xcomp');
+kind(xw,'why');kind(xc,'comp');
+function syncKind(){[[xw,'why'],[xc,'comp']].forEach(([b,c])=>b.setAttribute('aria-pressed',String([...document.querySelectorAll('details.'+c)].every(d=>d.open))))}
+document.querySelectorAll('main details').forEach(d=>d.addEventListener('toggle',syncKind));
+
+const boxes=[...document.querySelectorAll('.chk input[type=checkbox]')], pc=document.getElementById('pc'), pb=document.getElementById('pbar');
+let st={};try{st=JSON.parse(store.get('fx-chk')||'{}')}catch(e){st={}}
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;pc.textContent=n+' of '+boxes.length;pb.style.width=(boxes.length?n/boxes.length*100:0)+'%'};
+boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;store.set('fx-chk',JSON.stringify(st));upd()})});
+upd();
+
+const cp=document.getElementById('copy'), msg=document.getElementById('copied');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bp').textContent);msg.textContent='Copied.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('bp'));const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Text selected; press Ctrl+C or Cmd+C to copy.'}});
+
+new MutationObserver(lab).observe(document.body,{childList:true,subtree:true});lab();
+function lab(){for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').querySelector('thead tr');c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}
+}
+</script>
+<script data-goatcounter="https://icorey.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
